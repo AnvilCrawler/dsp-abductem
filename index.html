@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABDUCTEM — Cow-Snatching Saucer Simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========== LANDING ========== -->
+<div id="landing" class="screen">
+  <canvas id="bgstars"></canvas>
+  <div class="landing-inner">
+    <div class="logo-wrap">
+      <h1 class="logo" data-text="ABDUCTEM">ABDUCTEM</h1>
+      <div class="tagline">COW-SNATCHING SAUCER SIMULATOR</div>
+    </div>
+    <div class="landing-cols">
+      <div class="panel">
+        <div class="panel-title">★ HIGH SCORES ★</div>
+        <div id="hiscores"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">CONTROLS</div>
+        <div class="ctrls">
+          <div><b>WASD / ARROWS</b><span>fly the saucer</span></div>
+          <div><b>SPACE (HOLD)</b><span>tractor beam — hover still over a critter</span></div>
+          <div><b>SPACE (TAP)</b><span>grab heart-hay (heals!)</span></div>
+          <div><b>P / ESC</b><span>pause</span></div>
+          <div><b>M</b><span>mute</span></div>
+        </div>
+      </div>
+    </div>
+    <button id="playbtn" class="coin">▶ INSERT COIN — CLICK TO PLAY</button>
+    <div class="landing-foot">
+      <button id="mutebtn" class="mutebtn">♪ ON</button>
+      <div class="credits">budzo #5 (you are alive) · night on the farm never sleeps · no cows were harmed, only mildly embarrassed</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LOAD SCREEN ========== -->
+<div id="loadscreen" class="screen" style="display:none">
+  <div class="load-inner">
+    <div class="load-logo">ABDUCTEM</div>
+    <div class="load-frame"><div id="loadbar"></div></div>
+    <div class="load-row"><span id="loadwhat">LOADING BARN 1 OF 1</span><span id="loadpct">0%</span></div>
+    <div id="loadtip" class="load-tip"></div>
+  </div>
+</div>
+
+<!-- ========== GAME ========== -->
+<div id="gameshell" class="gameshell">
+  <canvas id="game" width="960" height="540"></canvas>
+  <div class="scanlines"></div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/world.js"></script>
+<script src="js/player.js"></script>
+<script src="js/farmer.js"></script>
+<script src="js/animals.js"></script>
+<script src="js/crows.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    window.ABDUCTEM.boot(document.getElementById('game'));
+  });
+</script>
+</body>
+</html>
