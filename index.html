@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABDUCTUM — 8-bit UFO Arcade</title>
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: #05060f;
+    height: 100%;
+    overflow: hidden;
+    font-family: monospace;
+  }
+  #frame {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #0a0d1f 0%, #04050c 70%);
+  }
+  #crt {
+    position: relative;
+    line-height: 0;
+  }
+  canvas#game {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #000;
+    box-shadow: 0 0 48px rgba(80, 220, 255, 0.12), 0 0 8px rgba(0,0,0,0.9);
+    border-radius: 6px;
+  }
+  /* CRT scanlines + aperture grille + vignette overlay */
+  #scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 6px;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.00) 0px,
+        rgba(0, 0, 0, 0.00) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.00) 4px
+      ),
+      repeating-linear-gradient(
+        to right,
+        rgba(255, 0, 80, 0.03) 0px,
+        rgba(0, 255, 120, 0.03) 1px,
+        rgba(60, 120, 255, 0.03) 2px,
+        rgba(0, 0, 0, 0.0) 3px
+      );
+    mix-blend-mode: multiply;
+  }
+  #vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 6px;
+    background: radial-gradient(ellipse at center,
+      rgba(0,0,0,0) 55%, rgba(0,0,0,0.28) 82%, rgba(0,0,0,0.55) 100%);
+  }
+  #glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 6px;
+    background: linear-gradient(155deg, rgba(160,220,255,0.07) 0%, rgba(160,220,255,0) 28%);
+  }
+</style>
+</head>
+<body>
+  <div id="frame">
+    <div id="crt">
+      <canvas id="game" width="320" height="240"></canvas>
+      <div id="scanlines"></div>
+      <div id="vignette"></div>
+      <div id="glare"></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
